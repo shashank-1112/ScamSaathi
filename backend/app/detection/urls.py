@@ -5,11 +5,6 @@ import re
 from dataclasses import dataclass, field
 from urllib.parse import urlsplit
 
-URL_RE = re.compile(
-    r"(?:https?://|www\.)[^\s<>\"']+|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|in|net|org|xyz|top|club|online|site|info|live|link|click|icu|buzz|shop|vip|co)\b(?:/[^\s<>\"']*)?",
-    re.IGNORECASE,
-)
-
 SHORTENERS = {
     "bit.ly",
     "tinyurl.com",
@@ -28,6 +23,17 @@ SHORTENERS = {
     "t.co",
     "wa.link",
 }
+
+# A link is: anything with http(s):// or www., a known shortener written bare ("bit.ly/abc",
+# whose endings like .ly or .gd aren't in the generic list), or a bare domain with a common ending.
+_BARE_SHORTENER = "|".join(re.escape(s) for s in sorted(SHORTENERS, key=len, reverse=True))
+URL_RE = re.compile(
+    r"(?:https?://|www\.)[^\s<>\"']+"
+    rf"|(?<![\w.-])(?:{_BARE_SHORTENER})(?:/[^\s<>\"']*)?(?![\w-]|\.\w)"
+    r"|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|in|net|org|xyz|top|club|online|site|info|live|link|click|icu|buzz|shop|vip|co)\b(?:/[^\s<>\"']*)?",
+    re.IGNORECASE,
+)
+
 RISKY_TLDS = {
     "xyz",
     "top",

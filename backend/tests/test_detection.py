@@ -63,6 +63,32 @@ def test_link_checks():
     assert "www.hdfcbank.com" in f.domains
 
 
+def test_bare_shortener_links_found():
+    # Scam texts often drop "https://"; .ly, .gd, .gy, .id, .cc and .at aren't in the generic list.
+    for raw, host in [
+        ("update at bit.ly/sbi-kyc now", "bit.ly"),
+        ("see is.gd/x1", "is.gd"),
+        ("open rb.gy/abc.", "rb.gy"),
+        ("visit tiny.cc/win", "tiny.cc"),
+        ("go to shorturl.at/AbC", "shorturl.at"),
+        ("click BIT.LY/Offer", "bit.ly"),
+        ("link: bit.ly.", "bit.ly"),
+    ]:
+        f = analyse(raw)
+        assert host in f.domains, raw
+        assert "link_shortened" in f.reasons, raw
+
+
+def test_bare_shortener_not_matched_inside_words():
+    for text in ["this.id is fine", "see t.com later", "my-bit.ly-notes", "orbit.lyrics"]:
+        assert "link_shortened" not in analyse(text).reasons, text
+
+
+def test_kyc_with_bare_short_link_is_high():
+    v = check_text("Your SBI KYC has expired, update at bit.ly/sbi-kyc or account will be blocked")
+    assert v.risk == "high", (v.score, v.reasons)
+
+
 def test_short_brand_not_matched_inside_words():
     assert "link_fake_brand" not in analyse("https://public-library.org").reasons
     assert "link_fake_brand" in analyse("https://lic-bonus.click").reasons
