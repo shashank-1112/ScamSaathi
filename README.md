@@ -30,22 +30,21 @@ to install, no account to create. Just forward the message.
 
 ## What it looks like
 
-A parent forwards a suspicious SMS to the ScamSaathi number:
+Real replies from the bot on WhatsApp. A parent forwards a suspicious message and gets a verdict, the reasons and
+what to do, in their own language:
 
-> **Parent:** Your SBI KYC has expired, update at bit.ly/sbi-kyc or account will be blocked
-
-> **ScamSaathi:**
-> 🔴 **HIGH RISK: this looks like a scam**
-> Type: Fake KYC update
->
-> **Why:**
-> • Banks don't block accounts over a message. KYC is updated only in the bank app or branch.
-> • The link is shortened, which hides where it really goes.
->
-> **What to do:**
-> • Don't click, call, pay or share any OTP/PIN
-> • Block the sender
-> • Lost money? Call 1930 at once or report on cybercrime.gov.in
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/whatsapp-phishing-check.jpg" alt="ScamSaathi flags a fake 'pay this fine' message with a shortened link as high-risk phishing" width="300"><br>
+      <sub><b>Phishing caught:</b> shortened link + payment demand + deadline</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/whatsapp-hindi-check.jpg" alt="ScamSaathi replies in Hindi that a fake electricity disconnection message is high risk" width="300"><br>
+      <sub><b>हिंदी में जवाब:</b> fake electricity disconnection scam</sub>
+    </td>
+  </tr>
+</table>
 
 At the same moment, their son or daughter gets this on WhatsApp, and the alert shows up on the family dashboard:
 
