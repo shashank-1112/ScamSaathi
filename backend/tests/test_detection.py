@@ -89,6 +89,20 @@ def test_kyc_with_bare_short_link_is_high():
     assert v.risk == "high", (v.score, v.reasons)
 
 
+def test_link_payment_deadline_is_high_phishing():
+    v = check_text(
+        "ATTENTION: You have been fined $85.22 for failing to return Order No. #23442314. Please log in below "
+        "within 48 hours to pay this fine or to apply for a waiver. https://shorturl.at/hlMNT"
+    )
+    assert v.risk == "high", (v.score, v.reasons)
+    assert v.category == "phishing"
+
+
+def test_payment_deadline_on_official_link_not_forced_high():
+    v = check_text("Your bill is due. Pay within 48 hours at https://www.mahadiscom.in to avoid late fee")
+    assert v.risk != "high", (v.score, v.reasons)
+
+
 def test_short_brand_not_matched_inside_words():
     assert "link_fake_brand" not in analyse("https://public-library.org").reasons
     assert "link_fake_brand" in analyse("https://lic-bonus.click").reasons

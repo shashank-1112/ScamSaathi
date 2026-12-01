@@ -13,7 +13,7 @@ in English, Hindi or Marathi. Children get an alert when their parents receive s
 ![React](https://img.shields.io/badge/React_18-20232A?logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![WhatsApp Cloud API](https://img.shields.io/badge/WhatsApp_Cloud_API-25D366?logo=whatsapp&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-44_passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-46_passing-brightgreen)
 
 [How it works](#how-it-works) · [What it catches](#what-it-catches) · [Design decisions](#design-decisions) ·
 [Run locally](#run-locally) · [Deploy](#deploy) · [Privacy policy](https://shashank-1112.github.io/ScamSaathi/privacy.html)
@@ -148,7 +148,7 @@ backend/
     services.py     families, invites, checks, alerts, AI limits, data retention
     messages.py     every bot reply in English, Hindi and Marathi
     redact.py       masks personal data before anything is stored
-  tests/            44 tests: detection, redaction, webhook security, family flows
+  tests/            46 tests: detection, redaction, webhook security, family flows
 web/                family dashboard (React + TypeScript PWA)
 docs/               privacy policy, served with GitHub Pages
 ```
@@ -162,7 +162,7 @@ cd backend
 python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 cp .env.example .env            # defaults work for local dev: SQLite, WhatsApp off, no AI
 .venv/bin/uvicorn app.main:app --reload --port 8000
-.venv/bin/pytest                # 44 tests
+.venv/bin/pytest                # 46 tests
 ```
 
 **Dashboard** (Node 22+):

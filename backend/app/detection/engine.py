@@ -82,6 +82,15 @@ def check_text(text: str) -> Verdict:
         reasons.append("money_request")
         score += 5
 
+    # A hidden or suspicious link + a demand for money + a deadline is the core shape of phishing,
+    # whichever brand the message pretends to be ("pay this fine within 48 hours: shorturl.at/x").
+    # Without this, such messages only reach MEDIUM unless the AI is on.
+    suspicious_link = bool(urls.reasons - {"link_not_secure"})
+    if suspicious_link and "money_request" in reasons and "urgency" in reasons:
+        score = max(score, HIGH_AT)
+        if category == "unknown":
+            category = "phishing"
+
     # A message whose only links are official, with no scam pattern, is less suspicious.
     if urls.official_only and not best_weight:
         score = max(0, score - 10)
